@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#170f28">
+<meta name="description" content="Un pequeño universo creado con amor, para ti.">
+<title>Para mi amorcito · 2027 ♡</title>
+<style>
+:root{color-scheme:dark;--gold:#f9dca1;--pink:#f2b7d9;--lav:#cbb8ef;--cream:#fff3f8;--muted:#e5d5ec;--night:#100b20}
+*{box-sizing:border-box}html{margin:0;min-height:100%;background:var(--night);scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--cream);min-height:100svh;overflow-x:hidden}button{font:inherit}button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}button:disabled{opacity:.55;cursor:default}
+.scene{display:none;position:relative;isolation:isolate;min-height:100svh;overflow:hidden}.scene.active{display:flex;animation:scene-in 1.15s ease both}.scene[hidden]{display:none!important}@keyframes scene-in{from{opacity:0}to{opacity:1}}
+.eyebrow{font:10px/1.6 Arial,Helvetica,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#f2d7a6}
+.primary{display:inline-flex;justify-content:center;align-items:center;min-height:48px;max-width:100%;border:1px solid #fff5;padding:14px 29px;border-radius:100px;color:#43294e;background:linear-gradient(110deg,#f6bdd9,#c5afea);box-shadow:0 8px 32px #c48dd43d,inset 0 1px 1px #fff9;cursor:pointer;font-size:15px;transition:transform .25s,box-shadow .25s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 10px 38px #dba2ec60}.primary:active{transform:scale(.98)}
+.secondary{border:0;background:transparent;color:#d8bde7;cursor:pointer;padding:12px 16px;font:12px Arial,sans-serif;text-decoration:underline;text-underline-offset:5px}
+.sky{background:radial-gradient(ellipse at 50% 27%,#4a285c 0%,#241638 45%,#100c20 87%);align-items:center;justify-content:center;text-align:center;padding:clamp(155px,26svh,280px) 22px 34px}
+.sky canvas,.garden-sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.sky:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at center,transparent 20%,#10091f66 100%)}
+.welcome{width:min(100%,650px);position:relative}
+.welcome .eyebrow{animation:unveil .8s .15s both}.year{margin:10px 0 -2px;font-weight:400;line-height:.97;letter-spacing:-.075em;font-size:clamp(94px,22vw,170px);color:#ffe1a0;background:linear-gradient(105deg,#e4ad63 15%,#ffebbf 31%,#fffae7 42%,#f0c67f 55%,#ffe2a5 75%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 19px #f0c47d38);animation:unveil 1s .35s both,shimmer 9s 1.5s infinite linear}
+.welcome h1{font-weight:400;font-size:clamp(30px,7.4vw,56px);line-height:1.1;margin:18px 0 0;animation:unveil .9s .8s both;text-shadow:0 2px 18px #170a20bb}
+.nickname{display:block;margin-top:6px;font-size:.87em;font-style:italic;color:#efbdd9}.welcome p{font-size:clamp(15px,3.7vw,19px);line-height:1.65;color:var(--muted);max-width:420px;margin:24px auto 23px;animation:unveil .9s 1.12s both}.welcome .primary{animation:unveil .8s 1.45s both}
+@keyframes unveil{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}@keyframes shimmer{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.garden{align-items:center;flex-direction:column;text-align:center;padding:25px 16px 35px;background:radial-gradient(ellipse at 50% 14%,#503767 0%,#231a3d 42%,#102b31 75%,#0a1923 100%);gap:8px}.garden:after{content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 90%,#446b4929,transparent 65%)}
+.garden-header{position:relative;width:min(100%,680px);padding-top:13px}.garden h2{font-size:clamp(30px,6.7vw,53px);font-weight:normal;margin:8px 0 0;line-height:1.1;text-shadow:0 0 24px #e7b5ff25}.garden-header .sub{color:#dfcfe9;font:13px/1.5 Arial,sans-serif;margin:11px 0 3px}
+.garden-stage{position:relative;width:min(100%,1000px);height:clamp(310px,48svh,510px);margin:auto 0 0;overflow:visible;isolation:isolate}
+#flowers{display:block;position:absolute;inset:0;width:100%;height:100%}
+.flower-target{position:absolute;display:block;transform:translate(-50%,-50%);border:1px solid transparent;background:transparent;cursor:pointer;width:clamp(48px,8.7vw,83px);height:clamp(48px,8.7vw,83px);border-radius:100%;transition:border-color .2s,box-shadow .2s;padding:0;z-index:2}
+.flower-target:hover,.flower-target:focus-visible{border-color:#ffedc698;box-shadow:0 0 25px #ffcbc44a}
+.flower-note{position:absolute;z-index:5;left:50%;top:5%;transform:translateX(-50%);width:min(370px,90%);padding:17px 40px 17px 17px;background:#22182feb;border:1px solid #e6bded77;border-radius:17px;box-shadow:0 8px 30px #05060b77;line-height:1.45;color:#ffe9f4;font-size:15px;backdrop-filter:blur(10px);text-align:left}
+.flower-note[hidden]{display:none}.note-close{position:absolute;top:5px;right:7px;border:none;background:none;color:#e6cbe9;font-size:25px;cursor:pointer;padding:5px 9px}
+.garden-dedication{position:relative;width:min(100%,660px);padding:20px 22px 8px;margin-top:-7px;border-top:1px solid #e9c59142}
+.garden-dedication:before{content:"✧";position:absolute;top:-14px;left:calc(50% - 12px);background:#192c35;color:#efd295;width:24px;font-size:21px}
+.garden-dedication p{margin:0 auto 15px;color:#f7e2ed;font-size:clamp(15px,3.7vw,19px);line-height:1.65}.garden-dedication strong{font-weight:normal;color:#fbc1dd;font-style:italic}
+.garden .primary{margin:4px auto}.garden .secondary{margin-top:0}
+.memory-scene{align-items:center;flex-direction:column;background:linear-gradient(145deg,#fff6fa,#f1e8ff 55%,#fff5e5);color:#523c67;padding:45px 20px;text-align:center}
+.memory-scene .eyebrow{color:#89699f}.memory-scene h2{font-size:clamp(34px,7vw,52px);font-weight:normal;margin:10px 0}.memory-scene p{line-height:1.75;color:#695971}.memory-scene .secondary{color:#735789}
+.draft{max-width:700px;width:100%}.memories{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 40px}.memory{background:#ffffffb0;min-height:150px;border:1px dashed #b9a0ca;border-radius:13px;display:grid;place-content:center;padding:16px;color:#8b73a0}.memory span{font-size:26px;margin-bottom:10px}.letter{background:#fffffff0;border-radius:20px;box-shadow:0 12px 30px #8b70a01e;padding:24px 26px;text-align:left}.letter h3{font-weight:normal;font-size:26px;margin:0;color:#7d5e99}.letter p:last-child{text-align:right;font-style:italic}
+@media(max-width:600px){.sky{padding-top:clamp(150px,29svh,240px);padding-bottom:35px}.welcome p{margin:21px auto}.garden{padding:20px 12px 23px}.garden-stage{height:clamp(280px,42svh,375px)}.garden-header .sub{font-size:11px}.garden-dedication{padding:16px 9px 0}.garden-dedication p{margin-bottom:13px}.garden .primary{font-size:14px;padding:13px 21px}.memories{grid-template-columns:1fr}.memory{min-height:110px}}
+@media(max-height:580px) and (orientation:landscape){.sky{padding-top:92px}.year{font-size:85px}.welcome h1{font-size:28px}.welcome p{margin:10px auto}.garden-stage{height:300px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="scene sky active" id="welcome" aria-labelledby="welcome-title">
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+  <div class="welcome">
+    <div class="eyebrow">Un nuevo comienzo</div>
+    <div class="year" aria-label="2027">2027</div>
+    <h1 id="welcome-title" tabindex="-1">¡Feliz Año Nuevo!<span class="nickname">Mi amorcito</span></h1>
+    <p>De todas las maneras de comenzar un año,<br> elegí comenzarlo pensando en ti.</p>
+    <button type="button" class="primary" id="begin">Comencemos juntos ♡</button>
+  </div>
+</section>
+<section class="scene garden" id="garden" aria-labelledby="garden-title" hidden>
+  <canvas class="garden-sky" id="gardenSky" aria-hidden="true"></canvas>
+  <div class="garden-header">
+    <div class="eyebrow">Para ti, mi amorcito</div>
+    <h2 id="garden-title" tabindex="-1">Un jardín que nunca se marchita</h2>
+    <p class="sub">Toca una flor para descubrir lo que guarda para ti.</p>
+  </div>
+  <div class="garden-stage" id="gardenStage">
+    <canvas id="flowers" aria-hidden="true"></canvas>
+    <div id="flowerTargets"></div>
+    <div class="flower-note" id="flowerNote" role="status" hidden><span id="noteText"></span><button class="note-close" id="closeNote" type="button" aria-label="Cerrar mensaje">×</button></div>
+  </div>
+  <div class="garden-dedication">
+    <p>Sé que te gustan mucho los lirios, y aunque hoy no pueda entregártelos personalmente, quería regalarte un jardín que nunca se marchite, al que puedas volver siempre que quieras y que te recuerde lo especial que eres para mí, <strong>mi amorcito.</strong></p>
+  </div>
+  <button class="primary" id="continue" type="button">Continúa caminando conmigo ♡</button>
+  <button class="secondary" id="back" type="button">Volver a ver los fuegos artificiales</button>
+</section>
+<section class="scene memory-scene" id="memories" aria-labelledby="memories-title" hidden>
+ <div class="draft">
+  <div class="eyebrow">Pequeños instantes</div>
+  <h2 id="memories-title" tabindex="-1">Nuestros recuerdos</h2>
+  <p>Aquí vamos a colocar algunas fotografías especiales y una pequeña frase para cada una.</p>
+  <div class="memories">
+   <div class="memory"><span>♡</span>Primera fotografía por añadir</div>
+   <div class="memory"><span>♡</span>Una aventura que recordar</div>
+   <div class="memory"><span>♡</span>Un momento que nos hizo sonreír</div>
+  </div>
+  <div class="letter">
+    <h3>Con mucho cariño</h3>
+    <p>Quería empezar este nuevo año regalándote algo diferente. No es algo enorme por su tamaño, pero sí está hecho con mucho cariño y con la ilusión de sacarte una sonrisa.</p>
+    <p>Deseo de corazón que este año te sorprenda con cosas bonitas, que puedas cumplir tus metas, disfrutar de las personas que amas y descubrir lo capaz que eres de lograr todo aquello que te propongas.</p>
+    <p>Gracias por formar parte de mis días y por todos esos momentos que, de una u otra manera, hicieron especial este año. Espero que la vida nos regale muchos recuerdos más.</p>
+    <p>Con cariño, para ti. ♡</p>
+  </div>
+  <button class="secondary" id="backGarden" type="button">Volver al jardín</button>
+ </div>
+</section>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const TAU=Math.PI*2, clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t, ease=t=>1-Math.pow(1-clamp(t,0,1),3);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const palette=['#f7ce86','#eeb6d9','#d5b3ff','#fff0be','#f6a8c6'];
+let current='welcome', sceneStart=performance.now(), raf=0;
+let sky={c:$('skyCanvas')}, gs={c:$('gardenSky')}, garden={c:$('flowers')};
+for(const s of [sky,gs,garden])s.ctx=s.c.getContext('2d');
+function resize(s){const r=s.c.getBoundingClientRect();if(!r.width||!r.height)return;const d=Math.min(devicePixelRatio||1,2);s.w=r.width;s.h=r.height;s.c.width=Math.round(r.width*d);s.c.height=Math.round(r.height*d);s.ctx.setTransform(d,0,0,d,0,0)}
+function rand(seed){let n=Math.sin(seed*127.1+311.7)*43758.5453123;return n-Math.floor(n)}
+const stars=Array.from({length:160},(_,i)=>({x:rand(i+1),y:rand(i+402),r:.45+rand(i+181)*1.2,p:rand(i+190)*TAU,b:.25+rand(i+799)*.55}));
+function drawStars(s,t,amount=1){const c=s.ctx;for(const p of stars){c.fillStyle='rgba(255,223,167,'+(p.b*(.74+.26*Math.sin(t*.002+p.p))*amount)+')';c.beginPath();c.arc(p.x*s.w,p.y*s.h,p.r,0,TAU);c.fill();if(p.r>1.42){c.strokeStyle='rgba(255,230,184,.28)';c.lineWidth=.55;c.beginPath();c.moveTo(p.x*s.w-3,p.y*s.h);c.lineTo(p.x*s.w+3,p.y*s.h);c.moveTo(p.x*s.w,p.y*s.h-3);c.lineTo(p.x*s.w,p.y*s.h+3);c.stroke()}}}
+function rgba(hex,a){let n=parseInt(hex.slice(1),16);return 'rgba('+[(n>>16)&255,(n>>8)&255,n&255,a].join(',')+')'}
+const bursts=[];
+let lastLaunch=0;
+function addBurst(x,y,r,color,time){const particles=[];for(let i=0;i<44;i++){const a=i*TAU/44+(Math.random()-.5)*.10;const v=(.55+Math.random()*.45)*r;particles.push({a,v,j:Math.random(),sz:.7+Math.random()*1.2})}bursts.push({x,y,r,color,time,particles})}
+function resetSky(now){bursts.length=0;lastLaunch=now;const w=sky.w,h=sky.h,sz=Math.min(w*.145,h*.12,115);addBurst(w*.18,h*.18,sz,palette[0],now-500);addBurst(w*.81,h*.22,sz*.98,palette[1],now-750);addBurst(w*.53,h*.075,sz*.55,palette[2],now-450)}
+function drawSky(now){const {ctx:c,w,h}=sky;if(!w||!h)return;c.clearRect(0,0,w,h);drawStars(sky,now);if(!reduce&&now-lastLaunch>840){lastLaunch=now;let x=(.1+Math.random()*.8)*w,y=(.07+Math.random()*.2)*h,r=Math.min(w*.17,h*.13,115)*(.55+Math.random()*.55);addBurst(x,y,r,palette[Math.floor(Math.random()*palette.length)],now)}
+for(let i=bursts.length-1;i>=0;i--){const b=bursts[i];let age=reduce?.68:(now-b.time)/1700;if(age>1){bursts.splice(i,1);continue}age=clamp(age,0,1);const exp=ease(age),alpha=(1-age)*.93;const glow=c.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r*1.3);glow.addColorStop(0,rgba(b.color,alpha*.12));glow.addColorStop(1,rgba(b.color,0));c.fillStyle=glow;c.fillRect(b.x-b.r*1.4,b.y-b.r*1.4,b.r*2.8,b.r*2.8);
+for(const p of b.particles){const dx=Math.cos(p.a)*p.v,dy=Math.sin(p.a)*p.v,g=age*age*16;const x=b.x+dx*exp,y=b.y+dy*exp+g;const prev=Math.max(0,exp-.21*(1-age*.4));c.strokeStyle=rgba(b.color,alpha*(.6+p.j*.4));c.lineWidth=p.sz;c.lineCap='round';c.beginPath();c.moveTo(b.x+dx*prev,b.y+dy*prev+g*.75);c.lineTo(x,y);c.stroke();c.fillStyle=rgba('#fff5d6',alpha*.85);c.beginPath();c.arc(x,y,p.sz*.65,0,TAU);c.fill();if(p.j>.67){c.fillStyle=rgba(b.color,alpha*.6);c.fillRect(x+Math.sin(age*12+p.j)*4,y+4,1,1)}}}}
+/* Original, hand-built botanical illustrations. Each flower is assembled from curved, shaded petals. */
+function sprite(kind,variation=0){
+ const cv=document.createElement('canvas');cv.width=cv.height=400;const c=cv.getContext('2d');c.translate(200,200);c.scale(2,2);
+ function petal(a,len,width,colors,style,twist=0){
+  c.save();c.rotate(a);c.translate(0,-2);
+  const gradient=c.createLinearGradient(0,3,twist,-len);colors.forEach((color,i)=>gradient.addColorStop(i/(colors.length-1),color));c.fillStyle=gradient;
+  c.beginPath();c.moveTo(0,8);
+  if(style==='lily'){c.bezierCurveTo(-width*.75,-len*.19,-width*1.08,-len*.52,twist,-len);c.bezierCurveTo(width*.66+twist,-len*.78,width*.96,-len*.34,0,8)}
+  else if(style==='rose'){c.bezierCurveTo(-width,-len*.34,-width*.92,-len*.95,twist,-len);c.bezierCurveTo(width*.94+twist,-len*.97,width,-len*.26,0,8)}
+  else {c.bezierCurveTo(-width*.85,-len*.34,-width*.64,-len*.93,twist,-len);c.bezierCurveTo(width*.62+twist,-len*.9,width*.75,-len*.37,0,8)}
+  c.closePath();c.shadowColor='#0d172933';c.shadowBlur=3;c.fill();c.shadowBlur=0;
+  c.strokeStyle=style==='lily'?'#fff5eea1':'#ffffff39';c.lineWidth=.7;c.stroke();
+  if(style==='lily'){c.strokeStyle='#bd6c9457';c.lineWidth=.8;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-width*.06,-len*.55,twist,-len*.93);c.stroke();c.fillStyle='#bb537a85';for(let j=0;j<11;j++){const y=-len*(.13+rand(j+variation*67)*.37),x=(rand(j+137+variation*9)-.5)*width*.72;c.beginPath();c.ellipse(x,y,.6+rand(j+24)*.7,.7,0,0,TAU);c.fill()}}
+  if(style==='sun'){c.strokeStyle='#a36b333f';c.lineWidth=.65;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-2,-len*.55,twist,-len*.89);c.stroke()}
+  c.restore();
+ }
+ function circle(x,y,r,colors){let g=c.createRadialGradient(x-r*.25,y-r*.25,1,x,y,r);colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
+ if(kind==='lilyPink'||kind==='lilyWhite'){
+  const white=kind==='lilyWhite';const cl=white?['#e9caab','#fffaf4','#fcf4fa','#d5c1dc']:['#ffe0a8','#f7b4c8','#ffdee9','#d57aa9'];const inner=white?['#d4c68f','#fffce7','#fffdf8','#f0dce8']:['#f4d8a2','#e994b2','#ffd9e6','#f3a5c7'];
+  for(let j=0;j<3;j++)petal(j*TAU/3+.3,78,25,cl,'lily',j%2?5:-4);
+  for(let j=0;j<3;j++)petal(j*TAU/3+Math.PI/3+.3,83,29,inner,'lily',j%2?-5:5);
+  circle(0,0,10,['#fff8c0','#c4b866','#79585a']);
+  for(let j=0;j<6;j++){c.save();c.rotate(j*TAU/6+.15);c.strokeStyle='#eee5ac';c.lineWidth=2;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(7,-14,3,-29);c.stroke();c.fillStyle='#a55e37';c.beginPath();c.ellipse(3,-29,3.1,7,.6,0,TAU);c.fill();c.fillStyle='#e6b66b';c.beginPath();c.ellipse(2,-31,1.1,4,.6,0,TAU);c.fill();c.restore()}circle(1,-2,3.5,['#fff5c9','#a2ae71'])
+ }else if(kind==='rose'){
+  const colors=[['#8b345b','#c65b89','#eb94b3'],['#a24470','#e78bad','#f7bbd0'],['#b34b79','#e9a0bb','#ffe1e6']];
+  for(let layer=0;layer<5;layer++){let n=[9,9,8,6,5][layer],len=[73,62,48,32,17][layer],wid=[36,31,25,17,10][layer];for(let j=0;j<n;j++)petal(j*TAU/n+layer*.5,len+rand(j+layer*12)*5,wid,colors[Math.min(2,layer)],'rose',5*Math.sin(j))}
+  circle(0,0,7,['#ffd0de','#b74977','#873c61'])
+ }else if(kind==='sun'){
+  for(let layer=0;layer<2;layer++)for(let j=0;j<19;j++)petal(j*TAU/19+layer*.15,layer?68:82,layer?11:13,['#b96c32','#edb14a','#ffe59a','#f5c85d'],'sun',3*Math.sin(j));
+  circle(0,0,34,['#9c663d','#633d2d','#392a28']);for(let j=0;j<125;j++){const a=j*2.39996,r=2.85*Math.sqrt(j);circle(Math.cos(a)*r,Math.sin(a)*r,1.15,['#ad8750','#503224'])}
+ }else{
+  for(let j=0;j<6;j++)petal(j*TAU/6,60,21,['#7255a2','#b39bdd','#e6d1f7'],'rose',0);
+  circle(0,0,13,['#fff3bd','#e2ba74','#775c54'])
+ }
+ return cv;
+}
+const sprites={lilyPink:sprite('lilyPink',1),lilyWhite:sprite('lilyWhite',2),rose:sprite('rose'),sun:sprite('sun'),violet:sprite('violet')};
+const flowers=[
+ {x:.08,y:.60,size:.57,kind:'violet',phase:1.2,front:false},
+ {x:.16,y:.36,size:.91,kind:'sun',phase:.8,front:false,msg:'Un girasol para que nunca olvides lo mucho que iluminas mis días.'},
+ {x:.30,y:.19,size:1.10,kind:'lilyWhite',phase:.1,front:false,msg:'Un lirio blanco para la mujer que tanto admiro.'},
+ {x:.50,y:.15,size:1.20,kind:'lilyPink',phase:0,front:false,msg:'Sé que amas los lirios. Si pudiera, te llenaría los brazos de ellos.'},
+ {x:.70,y:.21,size:1.13,kind:'lilyWhite',phase:.22,front:false,msg:'Que este año te regale tantas alegrías como las que tú me regalas.'},
+ {x:.86,y:.34,size:.87,kind:'sun',phase:.85,front:false,msg:'Me encanta verte feliz, mi amorcito.'},
+ {x:.94,y:.61,size:.51,kind:'violet',phase:1.15,front:false},
+ {x:.13,y:.69,size:.59,kind:'rose',phase:.95,front:true,msg:'Una rosa por cada abrazo que me gustaría darte.'},
+ {x:.31,y:.62,size:.80,kind:'rose',phase:1.0,front:true,msg:'Gracias por cada pequeño momento que se convierte en un recuerdo bonito.'},
+ {x:.50,y:.53,size:1.01,kind:'lilyPink',phase:.33,front:true,msg:'Qué bonito coincidir contigo y comenzar otro año a tu lado.'},
+ {x:.69,y:.63,size:.80,kind:'rose',phase:1.1,front:true,msg:'Por todas las risas, los besos y los momentos que aún nos esperan.'},
+ {x:.86,y:.72,size:.62,kind:'rose',phase:1.25,front:true,msg:'Te quiero muchísimo, Dulce.'},
+ {x:.22,y:.83,size:.40,kind:'violet',phase:1.4,front:true},
+ {x:.79,y:.86,size:.44,kind:'violet',phase:1.5,front:true}
+];
+function buildTargets(){const wrap=$('flowerTargets');wrap.replaceChildren();flowers.forEach((f,i)=>{if(!f.msg)return;const b=document.createElement('button');b.type='button';b.className='flower-target';b.setAttribute('aria-label',({lilyPink:'Lirio rosa',lilyWhite:'Lirio blanco',sun:'Girasol',rose:'Rosa'})[f.kind]+': descubrir dedicatoria');b.addEventListener('click',()=>{$('noteText').textContent=f.msg;$('flowerNote').hidden=false});wrap.appendChild(b);f.button=b})}
+buildTargets();
+function leaf(c,x,y,len,width,angle){c.save();c.translate(x,y);c.rotate(angle);const g=c.createLinearGradient(0,0,len,0);g.addColorStop(0,'#1e4a46');g.addColorStop(.5,'#648b62');g.addColorStop(1,'#9aa77c');c.fillStyle=g;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(len*.23,-width,len*.72,-width*.75,len,0);c.bezierCurveTo(len*.7,width*.55,len*.35,width*.52,0,0);c.fill();c.strokeStyle='#a6be9070';c.lineWidth=.55;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(len*.5,-width*.15,len,0);c.stroke();c.restore()}
+function gardenNight(now){const {ctx:c,w,h}=gs;if(!w||!h)return;c.clearRect(0,0,w,h);drawStars(gs,now,.5);const x=w*.80,y=h*.10,r=Math.min(w*.065,40);const glow=c.createRadialGradient(x,y,0,x,y,r*3);glow.addColorStop(0,'#f8e5d134');glow.addColorStop(1,'#f8e5d100');c.fillStyle=glow;c.fillRect(x-r*3,y-r*3,r*6,r*6);c.fillStyle='#fff0d8c4';c.beginPath();c.arc(x,y,r*.60,0,TAU);c.fill();c.globalCompositeOperation='destination-out';c.beginPath();c.arc(x+r*.29,y-r*.15,r*.55,0,TAU);c.fill();c.globalCompositeOperation='source-over'}
+function drawGarden(now){const {ctx:c,w,h}=garden;if(!w||!h)return;const t=reduce?12:(now-sceneStart)/1000;const time=reduce?0:now*.001;c.clearRect(0,0,w,h);
+ // Ground haze and foliage silhouettes, softened by the glow of the fireflies.
+ const ground=c.createRadialGradient(w*.5,h*.99,0,w*.5,h*.99,w*.55);ground.addColorStop(0,'#75945a65');ground.addColorStop(.45,'#42624438');ground.addColorStop(1,'#283e3b00');c.fillStyle=ground;c.fillRect(0,h*.55,w,h*.45);
+ const unit=Math.min(w*.24,h*.36,167);
+ for(let i=0;i<66;i++){const x=rand(i+862)*w,y=h*(.97+rand(i+234)*.035),len=12+rand(i+222)*h*.19,dx=(rand(i+31)-.5)*17;const p=ease(t/1.6);c.strokeStyle=i%4===0?'#92a47975':'#4b785b80';c.lineWidth=.7+rand(i+45)*1.15;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+dx*.3,y-len*p*.55,x+dx,y-len*p);c.stroke()}
+ flowers.forEach((f,i)=>{
+  const grow=ease((t-f.phase)/1.65),bloom=ease((t-f.phase-.68)/1.50);const sway=Math.sin(time*.78+i*.73)*Math.min(8,w*.013);
+  const x=f.x*w+sway*grow,y=mix(h*.98,f.y*h,grow),baseX=f.x*w+(f.front?-3:8),baseY=h*.99,sz=unit*f.size*bloom;
+  if(grow>0){const stemGradient=c.createLinearGradient(baseX,baseY,x,y);stemGradient.addColorStop(0,'#315644');stemGradient.addColorStop(.55,'#536d4f');stemGradient.addColorStop(1,'#a5bd7e');c.strokeStyle='#132d30aa';c.lineWidth=f.front?5:4;c.lineCap='round';c.beginPath();c.moveTo(baseX,baseY);c.quadraticCurveTo(baseX+sway*.6,(baseY+y)/2,x,y);c.stroke();c.strokeStyle=stemGradient;c.lineWidth=f.front?3:2.4;c.stroke();
+   for(let j=0;j<3;j++){let q=.27+j*.20,ly=mix(baseY,y,q),lx=mix(baseX,x,q),l=Math.min(unit*.48,55)*grow*(1-j*.17),sg=(i+j)%2?1:-1;leaf(c,lx,ly,l,Math.max(4,l*.16),sg>0?-.54:-Math.PI+.54)}
+  }
+  if(bloom>0){const aura=c.createRadialGradient(x,y,0,x,y,sz*.58);aura.addColorStop(0,f.kind==='sun'?'#e9c2602c':'#e8a6d62c');aura.addColorStop(1,'#edb7dc00');c.fillStyle=aura;c.fillRect(x-sz,y-sz,sz*2,sz*2);c.save();c.translate(x,y);c.rotate(Math.sin(time*.65+i)*.035+(i%2?.07:-.055));c.drawImage(sprites[f.kind],-sz/2,-sz/2,sz,sz);c.restore()}
+  if(f.button){f.button.style.left=x+'px';f.button.style.top=y+'px';const touch=Math.max(48,sz*.78);f.button.style.width=touch+'px';f.button.style.height=touch+'px';f.button.hidden=bloom<.72}
+ });
+ // A few fireflies, and two small butterflies with softly beating wings.
+ for(let i=0;i<29;i++){const x=(rand(i+511)*w+Math.sin(time*.35+i)*22+w)%w,y=rand(i+119)*h*.84+Math.cos(time*.52+i)*11;const a=.25+.55*Math.pow(.5+.5*Math.sin(time*1.4+i),2);const r=1.2+rand(i+777)*1.35;const glow=c.createRadialGradient(x,y,0,x,y,9);glow.addColorStop(0,'rgba(255,223,133,'+a*.55+')');glow.addColorStop(1,'#ffe09500');c.fillStyle=glow;c.fillRect(x-9,y-9,18,18);c.fillStyle='rgba(255,236,166,'+a+')';c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
+ if(t>1){for(let i=0;i<2;i++){let x=w*(i===0?.26:.77)+Math.sin(time*.4+i*2)*w*.10,y=h*(i===0?.15:.09)+Math.cos(time*.7+i)*h*.07,flap=.42+.58*Math.abs(Math.sin(time*5+i));c.save();c.translate(x,y);c.rotate(Math.sin(time*.6+i)*.25);for(const sign of [-1,1]){c.save();c.scale(sign*flap,1);const g=c.createLinearGradient(0,0,11,-10);g.addColorStop(0,'#c17db8');g.addColorStop(1,'#ffe1ee');c.fillStyle=g;c.beginPath();c.moveTo(0,1);c.bezierCurveTo(4,-16,16,-14,11,-3);c.bezierCurveTo(19,5,6,11,0,1);c.fill();c.restore()}c.strokeStyle='#ffdb9e';c.lineWidth=1.3;c.beginPath();c.moveTo(0,-4);c.lineTo(0,5);c.stroke();c.restore()}}
+}
+function frame(now){if(current==='welcome')drawSky(now);if(current==='garden'){gardenNight(now);drawGarden(now)}if(!reduce&&!document.hidden)raf=requestAnimationFrame(frame)}
+function restart(){cancelAnimationFrame(raf);if(current==='welcome'){resize(sky);if(!bursts.length)resetSky(performance.now())}if(current==='garden'){resize(gs);resize(garden)}frame(performance.now())}
+function show(id){for(const el of document.querySelectorAll('.scene')){const is=el.id===id;el.hidden=!is;el.classList.toggle('active',is)}current=id;sceneStart=performance.now();$('flowerNote').hidden=true;window.scrollTo({top:0,behavior:'instant'});if(id==='welcome'){resize(sky);resetSky(sceneStart)}restart();const heading=$(id).querySelector('h1,h2');if(heading)heading.focus({preventScroll:true})}
+$('begin').addEventListener('click',()=>show('garden'));$('continue').addEventListener('click',()=>show('memories'));$('back').addEventListener('click',()=>show('welcome'));$('backGarden').addEventListener('click',()=>show('garden'));$('closeNote').addEventListener('click',()=>{$('flowerNote').hidden=true});
+window.addEventListener('resize',()=>{if(current==='welcome'){resize(sky);resetSky(performance.now())}restart()});document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else restart()});
+resize(sky);resetSky(performance.now());restart();
+</script>
+</body>
+</html>
